@@ -1,0 +1,12 @@
+{
+  "name": "keeper-app-test",
+  "version": "1.0.0",
+  "description": "Test script for user isolation",
+  "main": "test-user-isolation.js",
+  "scripts": {
+    "test": "node test-user-isolation.js"
+  },
+  "dependencies": {
+    "node-fetch": "^2.6.7"
+  }
+}

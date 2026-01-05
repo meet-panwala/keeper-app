@@ -1,0 +1,396 @@
+.note-button {
+  background: #f5ba13;
+  border: none;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 7px;
+  cursor: pointer;
+  font-size: 1rem;
+  margin-top: 10px;
+  transition: background 0.2s;
+}
+
+.note-button:hover {
+  background: #ecb006;
+}* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-family: "Montserrat", sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+body {
+  background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+  padding: 0 16px;
+  min-height: 100vh;
+}
+
+header {
+  background: linear-gradient(135deg, #f5ba13, #ecb006);
+  margin: auto -16px;
+  padding: 20px 32px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+  position: relative;
+  overflow: hidden;
+}
+
+header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(45deg, rgba(255,255,255,0.1) 0%, transparent 50%, rgba(255,255,255,0.1) 100%);
+  pointer-events: none;
+}
+
+header h1 {
+  color: #fff;
+  font-family: "McLaren", cursive;
+  font-weight: 300;
+  font-size: 2.5rem;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+  position: relative;
+  z-index: 1;
+  display: inline-block;
+}
+
+/* Keeper Container Layout */
+.keeper-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  padding: 20px;
+}
+
+.top-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  gap: 20px;
+}
+
+.notes-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  justify-content: flex-start;
+}
+
+.logout-btn {
+  background: linear-gradient(135deg, #f5ba13, #ecb006);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 8px rgba(245, 186, 19, 0.3);
+  white-space: nowrap;
+}
+
+.logout-btn:hover {
+  background: linear-gradient(135deg, #ecb006, #d4a017);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(245, 186, 19, 0.4);
+}
+
+.logout-btn:active {
+  transform: translateY(0);
+}
+
+footer {
+  position: absolute;
+  text-align: center;
+  bottom: 0;
+  width: 100%;
+  height: 2.5rem;
+}
+
+footer p {
+  color: #ccc;
+}
+.note {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  width: 280px;
+  margin: 20px;
+  float: left;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(245, 186, 19, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.note::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #f5ba13, #ecb006);
+}
+
+.note:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+.note h1 {
+  font-size: 1.1em;
+  margin-bottom: 6px;
+}
+.note p {
+  font-size: 1.1em;
+  margin-bottom: 10px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.note button {
+  background: none;
+  color: #f5ba13;
+  border: none;
+  border-radius: 6px;
+  font-size: 0.9em;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  float: right;
+  margin-right: 4px;
+  margin-bottom: 2px;
+  text-transform: uppercase;
+  padding: 6px 12px;
+  box-shadow: none;
+  position: static;
+  width: auto;
+  height: auto;
+  transition: all 0.3s ease;
+  letter-spacing: 0.5px;
+}
+
+.note button:hover {
+  color: #ecb006;
+  background: rgba(245, 186, 19, 0.1);
+  transform: scale(1.05);
+}
+
+/* Search Area Styles */
+.search-area {
+  flex: 1;
+  max-width: 400px;
+}
+
+.search-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.search-input {
+  width: 100%;
+  padding: 12px 16px;
+  padding-right: 40px;
+  border: 2px solid #e1e5e9;
+  border-radius: 25px;
+  font-size: 1rem;
+  outline: none;
+  background: #fafbfc;
+  transition: all 0.3s ease;
+}
+
+.search-input:focus {
+  border-color: #f5ba13;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(245, 186, 19, 0.1);
+}
+
+.clear-search-btn {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: #a0a6b1;
+  cursor: pointer;
+  font-size: 1.2rem;
+  padding: 4px;
+  border-radius: 50%;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+}
+
+.clear-search-btn:hover {
+  background: #f0f0f0;
+  color: #666;
+}
+
+/* Note Buttons Container */
+.note-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.edit-button {
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-size: 0.9em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.edit-button:hover {
+  background: #218838;
+  transform: scale(1.05);
+}
+
+/* Edit Form Styles */
+.edit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.edit-title {
+  width: 100%;
+  border: 2px solid #e1e5e9;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 1.1em;
+  font-family: inherit;
+  outline: none;
+  background: #fafbfc;
+  transition: all 0.3s ease;
+}
+
+.edit-title:focus {
+  border-color: #f5ba13;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(245, 186, 19, 0.1);
+}
+
+.edit-content {
+  width: 100%;
+  border: 2px solid #e1e5e9;
+  border-radius: 6px;
+  padding: 8px 12px;
+  font-size: 1.1em;
+  font-family: inherit;
+  outline: none;
+  resize: vertical;
+  min-height: 80px;
+  background: #fafbfc;
+  transition: all 0.3s ease;
+}
+
+.edit-content:focus {
+  border-color: #f5ba13;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(245, 186, 19, 0.1);
+}
+
+.edit-buttons {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.save-button {
+  background: #28a745;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 0.9em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.save-button:hover {
+  background: #218838;
+  transform: scale(1.05);
+}
+
+.cancel-button {
+  background: #6c757d;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 16px;
+  font-size: 0.9em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.cancel-button:hover {
+  background: #5a6268;
+  transform: scale(1.05);
+}
+
+/* Create Area Form */
+form {
+  position: relative;
+  width: 480px;
+  margin: 30px auto 20px auto;
+  background: #fff;
+  padding: 15px;
+  border-radius: 7px;
+  box-shadow: 0 1px 5px rgb(138, 137, 137);
+}
+form input,
+form textarea {
+  width: 100%;
+  border: none;
+  padding: 4px;
+  outline: none;
+  font-size: 1.2em;
+  font-family: inherit;
+  resize: none;
+}
+form button {
+  position: absolute;
+  right: 18px;
+  bottom: -18px;
+  background: #f5ba13;
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  width: 36px;
+  height: 36px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+  outline: none;
+}
